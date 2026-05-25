@@ -8,7 +8,7 @@ export function VideoPlayer() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const animationRef = useRef<number>();
 
-  const { file, metadata, currentFrame, isPlaying, setCurrentFrame, setPlaying, setMetadata, isLoading } = useVideoStore();
+  const { file, metadata, currentFrame, isPlaying, setCurrentFrame, setPlaying, setMetadata, isLoading, setLoading } = useVideoStore();
   const { ready: processorReady, processFrame, error: processorError } = useNtscProcessor();
 
   const [previewScale] = useState(0.5); // Scale down for preview performance
@@ -31,6 +31,7 @@ export function VideoPlayer() {
         totalFrames: Math.floor(video.duration * 30),
         name: file.name,
       });
+      setLoading(false);
     };
 
     return () => {

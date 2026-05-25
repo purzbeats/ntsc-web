@@ -1,14 +1,31 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useRef, useState, useEffect } from 'react';
 import { VideoPlayer } from './components/VideoPlayer/VideoPlayer';
 import { SettingsPanel } from './components/Settings/SettingsPanel';
+import { ExportDialog } from './components/Export/ExportDialog';
 import { useVideoStore } from './stores/videoStore';
 import { useSettingsStore } from './stores/settingsStore';
+import { useVideoExport } from './hooks/useVideoExport';
+import { useNtscProcessor } from './hooks/useNtscProcessor';
 import './App.css';
 
 function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { setFile, setLoading, metadata } = useVideoStore();
+  const exportVideoRef = useRef<HTMLVideoElement>(null);
+  const [showExportDialog, setShowExportDialog] = useState(false);
+
+  const { file, setFile, setLoading, metadata } = useVideoStore();
   const settings = useSettingsStore((s) => s.settings);
+  const { ready: processorReady, processFrame } = useNtscProcessor();
+  const { progress, isExporting, startExport, cancelExport } = useVideoExport();
+
+  // Set up export video element when file changes
+  useEffect(() => {
+    if (file && exportVideoRef.current) {
+      const url = URL.createObjectURL(file);
+      exportVideoRef.current.src = url;
+      return () => URL.revokeObjectURL(url);
+    }
+  }, [file]);
 
   const handleFileSelect = useCallback(
     (files: FileList | null) => {
@@ -67,12 +84,30 @@ function App() {
     input.click();
   };
 
+  const handleExportVideo = async () => {
+    if (!exportVideoRef.current || !processorReady) return;
+
+    setShowExportDialog(true);
+    await startExport(exportVideoRef.current, processFrame);
+  };
+
+  const handleCancelExport = () => {
+    cancelExport();
+  };
+
+  const handleCloseExport = () => {
+    setShowExportDialog(false);
+  };
+
   return (
     <div
       className="app"
       onDrop={handleDrop}
       onDragOver={handleDragOver}
     >
+      {/* Hidden video element for export */}
+      <video ref={exportVideoRef} style={{ display: 'none' }} crossOrigin="anonymous" />
+
       {/* Header */}
       <header className="app-header">
         <div className="header-left">
@@ -100,7 +135,11 @@ function App() {
             Export Preset
           </button>
           {metadata && (
-            <button className="header-button primary">
+            <button
+              className="header-button primary"
+              onClick={handleExportVideo}
+              disabled={!processorReady || isExporting}
+            >
               Export Video
             </button>
           )}
@@ -127,6 +166,18 @@ function App() {
           <span>Drop a video file to get started</span>
         )}
       </footer>
+
+      {/* Export Dialog */}
+      <ExportDialog
+        isOpen={showExportDialog}
+        currentFrame={progress.currentFrame}
+        totalFrames={progress.totalFrames}
+        percent={progress.percent}
+        stage={progress.stage}
+        error={progress.error}
+        onCancel={handleCancelExport}
+        onClose={handleCloseExport}
+      />
     </div>
   );
 }
