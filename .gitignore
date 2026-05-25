@@ -7,7 +7,7 @@ node_modules/
 
 # Build outputs
 web/dist/
-web/src/lib/ntscrs/pkg/
+# Note: web/src/lib/ntscrs/pkg/ is committed (built by GitHub Actions)
 
 # IDE
 .vscode/
