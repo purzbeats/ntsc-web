@@ -1,0 +1,17 @@
+{
+  "name": "ntscrs-wasm",
+  "type": "module",
+  "description": "WebAssembly bindings for ntsc-rs video effect",
+  "version": "0.1.0",
+  "license": "MIT OR ISC OR Apache-2.0",
+  "files": [
+    "ntscrs_wasm_bg.wasm",
+    "ntscrs_wasm.js",
+    "ntscrs_wasm.d.ts"
+  ],
+  "main": "ntscrs_wasm.js",
+  "types": "ntscrs_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
