@@ -7,7 +7,7 @@ import './App.css';
 
 function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { setFile, setLoading, file, metadata } = useVideoStore();
+  const { setFile, setLoading, metadata } = useVideoStore();
   const settings = useSettingsStore((s) => s.settings);
 
   const handleFileSelect = useCallback(

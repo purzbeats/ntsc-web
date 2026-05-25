@@ -1,7 +1,7 @@
 // Web Worker for NTSC frame processing
 // This runs in a separate thread to keep the UI responsive
 
-import { initWasm, createProcessor, type NtscProcessor } from '../lib/ntscrs';
+import { initWasm, createProcessor } from '../lib/ntscrs';
 
 let processor: ReturnType<typeof createProcessor> | null = null;
 
@@ -38,7 +38,7 @@ self.onmessage = async (e: MessageEvent<ProcessorMessage>) => {
         // Transfer the buffer back to main thread
         self.postMessage(
           { type: 'FRAME_PROCESSED', buffer, frameNum },
-          [buffer.buffer]
+          { transfer: [buffer.buffer] }
         );
         break;
       }

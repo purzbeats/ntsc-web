@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useSettingsStore } from '../stores/settingsStore';
-import type { NtscProcessor, SettingDescriptor, NtscSettings } from '../lib/ntscrs/types';
+import type { SettingDescriptor, NtscSettings } from '../lib/ntscrs/types';
 
 type ProcessorMessage =
   | { type: 'INIT' }
@@ -134,7 +134,7 @@ export function useNtscProcessor(): UseNtscProcessorResult {
             height,
             frameNum,
           } as ProcessorMessage,
-          [buffer.buffer]
+          { transfer: [buffer.buffer] }
         );
       });
     },

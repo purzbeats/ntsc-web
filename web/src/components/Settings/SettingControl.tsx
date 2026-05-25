@@ -1,5 +1,5 @@
 import React from 'react';
-import type { SettingDescriptor, SettingKind } from '../../lib/ntscrs/types';
+import type { SettingDescriptor } from '../../lib/ntscrs/types';
 import { useSettingsStore } from '../../stores/settingsStore';
 import './Settings.css';
 

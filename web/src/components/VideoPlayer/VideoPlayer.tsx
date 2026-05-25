@@ -70,7 +70,7 @@ export function VideoPlayer() {
 
         // Put processed data back
         const processedImageData = new ImageData(
-          new Uint8ClampedArray(processed.buffer),
+          new Uint8ClampedArray(processed),
           width,
           height
         );

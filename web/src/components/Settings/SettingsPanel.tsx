@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { SettingControl } from './SettingControl';
 import './Settings.css';
